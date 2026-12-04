@@ -1,4 +1,4 @@
-<form class="input-group mb-3" (ngSubmit)="cargar()">
+<form class="input-group mb-3" (ngSubmit)="buscar()">
   <input
     type="text"
     class="form-control"
@@ -12,7 +12,10 @@
 @if (cargando()) {
   <p>Cargando fotos...</p>
 } @else {
-  <p class="text-muted">{{ total() }} fotos encontradas</p>
+  <p class="text-muted">
+    {{ total() }} fotos encontradas (Página {{ page() }} de {{ totalPaginas() }})
+  </p>
+
   <div class="row g-3">
     @for (foto of fotos(); track foto.id) {
       <div class="col-sm-6 col-lg-3">
@@ -24,18 +27,50 @@
               <span class="badge text-bg-secondary me-1">{{ e.texto }}</span>
             }
           </div>
+
           @if (auth.autenticado()) {
-            <button
-              class="btn btn-sm btn-outline-danger m-2"
-              (click)="eliminar(foto)"
-            >
-              Eliminar
-            </button>
+            <div class="card-footer bg-transparent border-0 pt-0 d-flex gap-2 align-items-center">
+              <input
+                type="number"
+                class="form-control form-control-sm"
+                min="0"
+                max="5"
+                step="0.1"
+                [value]="foto.calificacion"
+                #inputCalif
+                (change)="editarCalificacion(foto, inputCalif.value)"
+                title="Editar calificación"
+              />
+              <button
+                class="btn btn-sm btn-outline-danger"
+                (click)="eliminar(foto)"
+              >
+                Eliminar
+              </button>
+            </div>
           }
         </div>
       </div>
     } @empty {
       <p>No hay fotos.</p>
     }
+  </div>
+
+  <div class="d-flex justify-content-center align-items-center gap-3 mt-4">
+    <button
+      class="btn btn-outline-secondary btn-sm"
+      [disabled]="page() <= 1"
+      (click)="cambiarPagina(page() - 1)"
+    >
+      ← Anterior
+    </button>
+    <span>Página {{ page() }} de {{ totalPaginas() }}</span>
+    <button
+      class="btn btn-outline-secondary btn-sm"
+      [disabled]="page() >= totalPaginas()"
+      (click)="cambiarPagina(page() + 1)"
+    >
+      Siguiente →
+    </button>
   </div>
 }

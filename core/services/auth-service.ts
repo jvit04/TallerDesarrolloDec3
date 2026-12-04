@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { tap } from 'rxjs';
+import { switchMap, tap } from 'rxjs';
 import { API_URL } from '../../api.config';
 
 @Injectable({ providedIn: 'root' })
@@ -11,6 +11,12 @@ export class AuthService {
 
   readonly token = signal<string | null>(localStorage.getItem('token'));
   readonly autenticado = computed(() => this.token() !== null);
+
+  registro(nombre: string, email: string, password: string) {
+    return this.http
+      .post(`${API_URL}/auth/registro`, { nombre, email, password })
+      .pipe(switchMap(() => this.login(email, password)));
+  }
 
   login(email: string, password: string) {
     return this.http

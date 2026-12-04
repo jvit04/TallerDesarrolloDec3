@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { API_URL } from '../../api.config';
-import { Foto, NuevaFoto, Pagina } from '../models/foto';
+import { Foto, NuevaFoto, Pagina } from '../../core/models/foto';
 
 @Injectable({ providedIn: 'root' })
 export class FotosService {
@@ -22,6 +22,10 @@ export class FotosService {
 
   crear(foto: NuevaFoto) {
     return this.http.post<Foto>(this.url, foto);
+  }
+
+  actualizar(id: number, datos: Partial<NuevaFoto>) {
+    return this.http.patch<Foto>(`${this.url}/${id}`, datos);
   }
 
   eliminar(id: number) {
