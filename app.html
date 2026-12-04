@@ -1,0 +1,19 @@
+<nav class="navbar navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">📷 Álbum</a>
+    <div class="d-flex gap-2">
+      @if (auth.autenticado()) {
+        <a class="btn btn-success btn-sm" routerLink="/fotos/nueva">+ Nueva foto</a>
+        <button class="btn btn-outline-light btn-sm" (click)="auth.logout()">
+          Salir
+        </button>
+      } @else {
+        <a class="btn btn-primary btn-sm" routerLink="/login">Ingresar</a>
+      }
+    </div>
+  </div>
+</nav>
+
+<main class="container pb-5">
+  <router-outlet />
+</main>
